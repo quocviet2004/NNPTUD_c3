@@ -11,6 +11,7 @@ var usersRouter = require('./routes/users');
 var app = express();
 
 // view engine setup
+
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
@@ -24,6 +25,8 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api/v1/products', require('./routes/products'));
 app.use('/api/v1/categories', require('./routes/categories'));
+app.use('/api/v1/roles', require('./routes/roles'));
+app.use('/api/v1/users', require('./routes/users'));
 
 mongoose.connect('mongodb://user1:12345678910@ac-a9u8pp8-shard-00-00.bxm1fy1.mongodb.net:27017,ac-a9u8pp8-shard-00-01.bxm1fy1.mongodb.net:27017,ac-a9u8pp8-shard-00-02.bxm1fy1.mongodb.net:27017/?ssl=true&replicaSet=atlas-3mgnxm-shard-0&authSource=admin&appName=Cluster0');
 mongoose.connection.on('connected',()=>{
